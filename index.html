@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Login — VortexPlay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg1: #0f172a;
+        --bg2: #0ea5e9;
+        --accent: #2563eb;
+        --glass: rgba(255, 255, 255, 0.06);
+        --card: rgba(255, 255, 255, 0.03);
+        --text: #e6eef8;
+        --muted: #9fb4d8;
+        --success: #10b981;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+        background: linear-gradient(
+          135deg,
+          var(--bg1) 0%,
+          #071236 40%,
+          #031124 100%
+        );
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 980px;
+        display: grid;
+        grid-template-columns: 1fr 420px;
+        gap: 32px;
+        align-items: center;
+      }
+
+      .showcase {
+        padding: 36px;
+        border-radius: 14px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+        box-shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+        min-height: 420px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.03);
+      }
+      .showcase h1 {
+        margin: 0;
+        font-size: 32px;
+        letter-spacing: -0.4px;
+      }
+      .showcase p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .card {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+        border-radius: 12px;
+        padding: 28px;
+        box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.03);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .brand img {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        object-fit: cover;
+      }
+      .brand h2 {
+        margin: 0;
+        font-size: 18px;
+      }
+      .brand p {
+        margin: 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      input[type="text"],
+      input[type="password"] {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 10px;
+        background: var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        color: var(--text);
+        outline: none;
+        font-size: 14px;
+      }
+      .input-row {
+        position: relative;
+      }
+      .toggle-btn {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 13px;
+      }
+
+      .actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 6px;
+      }
+      .remember {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .btn {
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 14px;
+        background: linear-gradient(90deg, var(--bg2), var(--accent));
+        color: #021124;
+        box-shadow: 0 6px 18px rgba(2, 6, 23, 0.45);
+      }
+      .ghost {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        padding: 10px 12px;
+        border-radius: 10px;
+      }
+
+      .foot {
+        margin-top: 12px;
+        font-size: 13px;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      @media (max-width: 880px) {
+        .container {
+          grid-template-columns: 1fr;
+          max-width: 520px;
+        }
+        .showcase {
+          order: 2;
+        }
+      }
+
+      .error {
+        border-color: #ff6b6b !important;
+      }
+      .msg {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .msg.success {
+        color: var(--success);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container" aria-live="polite">
+      <section class="showcase" aria-label="Welcome">
+        <h1>Welcome back, Krish 👋</h1>
+        <p>
+          Sign in to continue to <strong>VortexPlay</strong>. Secure access to
+          your dashboard and event controls.
+        </p>
+        <div
+          style="
+            margin-top: 18px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+          "
+        >
+          <div
+            style="
+              padding: 12px;
+              border-radius: 10px;
+              background: rgba(255, 255, 255, 0.02);
+              width: 72px;
+              text-align: center;
+            "
+          >
+            📁
+          </div>
+          <div>
+            <div style="font-size: 14px">Organize events</div>
+            <div style="font-size: 13px; color: var(--muted)">
+              Create, manage and track everything from one place.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Login form">
+        <div class="brand">
+          <img src="krish.png" alt="Brand Logo" />
+          <div>
+            <h2>VortexPlay</h2>
+            <p>Sports event management</p>
+          </div>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div>
+            <label for="username">Email / Username</label>
+            <input
+              id="username"
+              name="username"
+              type="text"
+              placeholder="aapka@email.com"
+              required
+              aria-required="true"
+            />
+          </div>
+
+          <div>
+            <label for="password">Password</label>
+            <div class="input-row">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                placeholder="********"
+                required
+                aria-required="true"
+              />
+              <button
+                type="button"
+                class="toggle-btn"
+                aria-pressed="false"
+                id="togglePwd"
+              >
+                Show
+              </button>
+            </div>
+          </div>
+
+          <div class="actions">
+            <label class="remember"
+              ><input type="checkbox" id="remember" /> Remember me</label
+            >
+            <a class="ghost" href="#">Forgot?</a>
+          </div>
+
+          <div style="display: flex; gap: 10px; margin-top: 8px">
+            <button class="btn" type="submit">Sign in</button>
+            <button type="button" class="ghost">Sign up</button>
+          </div>
+
+          <div
+            id="msg"
+            class="msg"
+            role="status"
+            aria-live="polite"
+            style="margin-top: 10px"
+          ></div>
+        </form>
+
+        <div class="foot">
+          By continuing, you agree to our
+          <a href="#" style="color: var(--muted); text-decoration: underline"
+            >terms</a
+          >
+          and
+          <a href="#" style="color: var(--muted); text-decoration: underline"
+            >privacy policy</a
+          >.
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const toggleBtn = document.getElementById("togglePwd");
+      const pwd = document.getElementById("password");
+      const form = document.getElementById("loginForm");
+      const msg = document.getElementById("msg");
+
+      toggleBtn.addEventListener("click", () => {
+        const shown = pwd.type === "text";
+        pwd.type = shown ? "password" : "text";
+        toggleBtn.textContent = shown ? "Show" : "Hide";
+        toggleBtn.setAttribute("aria-pressed", String(!shown));
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const u = document.getElementById("username");
+        const p = pwd;
+        let ok = true;
+        msg.textContent = "";
+        [u, p].forEach((el) => el.classList.remove("error"));
+
+        if (!u.value.trim()) {
+          u.classList.add("error");
+          ok = false;
+        }
+        if (!p.value.trim() || p.value.length < 6) {
+          p.classList.add("error");
+          ok = false;
+        }
+
+        if (!ok) {
+          msg.textContent =
+            "Please enter valid credentials (password min 6 characters).";
+          return;
+        }
+
+        msg.textContent = "Signing in...";
+        setTimeout(() => {
+          msg.textContent = "";
+          msg.classList.add("success");
+          msg.textContent = "Successfully signed in — redirecting.";
+          setTimeout(() => {
+            window.location.href = "#dashboard";
+          }, 700);
+        }, 800);
+      });
+    </script>
+  </body>
+</html>
